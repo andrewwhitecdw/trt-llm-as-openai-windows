@@ -121,7 +121,6 @@ def make_resData_stream(data, chat=False, start=False):
             }
         ]
     }
-    slot_id = data["slot_id"]
     if (chat):
         if (start):
             resData["choices"][0]["delta"] = {
