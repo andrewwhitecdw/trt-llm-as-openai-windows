@@ -322,7 +322,7 @@ class TrtLlmAPI(BaseModel):
         input_text = prompt
         input_ids, input_lengths = self.parse_input(input_text, self._tokenizer,
                                                     EOS_TOKEN,
-                                                    self._model_config)
+                                                    self._model_config.remove_input_padding)
 
         max_input_length = torch.max(input_lengths).item()
         self._model.setup(input_lengths.size(0), max_input_length, self._max_new_tokens, 1)  # beam size is set to 1
@@ -424,7 +424,7 @@ class TrtLlmAPI(BaseModel):
         input_text = prompt
         input_ids, input_lengths = self.parse_input(input_text, self._tokenizer,
                                                     EOS_TOKEN,
-                                                    self._model_config)
+                                                    self._model_config.remove_input_padding)
 
         max_input_length = torch.max(input_lengths).item()
         self._model.setup(input_lengths.size(0), max_input_length, self._max_new_tokens, 1)  # beam size is set to 1
