@@ -84,6 +84,9 @@ class ChatMessage(BaseModel):
 def messages_to_prompt(
     messages: Sequence[ChatMessage], system_prompt: Optional[str] = None
 ) -> str:
+    if not messages:
+        raise ValueError("messages must not be empty")
+
     string_messages: list[str] = []
     if messages[0].role == MessageRole.SYSTEM:
         # pull out the system message (if it exists in messages)
@@ -97,7 +100,10 @@ def messages_to_prompt(
     for i in range(0, len(messages), 2):
         # first message should always be a user
         user_message = messages[i]
-        assert user_message.role == MessageRole.USER
+        if user_message.role != MessageRole.USER:
+            raise ValueError(
+                f"Expected user message at position {i}, got {user_message.role.value}"
+            )
 
         if i == 0:
             # make sure system prompt is included at the start
@@ -114,7 +120,11 @@ def messages_to_prompt(
         if len(messages) > (i + 1):
             # if assistant message exists, add to str_message
             assistant_message = messages[i + 1]
-            assert assistant_message.role == MessageRole.ASSISTANT
+            if assistant_message.role != MessageRole.ASSISTANT:
+                raise ValueError(
+                    f"Expected assistant message at position {i + 1}, "
+                    f"got {assistant_message.role.value}"
+                )
             str_message += f" {assistant_message.content}"
 
         string_messages.append(str_message)
