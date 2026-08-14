@@ -194,13 +194,12 @@ def completion():
     if "prompt" in body:
         prompt = body["prompt"]
 
-    f = open("prompts.txt", "a")
-    f.write("\n---------\n")
-    if stream:
-        f.write("Completion Input stream:" + prompt)
-    else:
-        f.write("Completion Input:" + prompt)
-    f.close()
+    with open("prompts.txt", "a", encoding="utf-8") as f:
+        f.write("\n---------\n")
+        if stream:
+            f.write("Completion Input stream:" + prompt)
+        else:
+            f.write("Completion Input:" + prompt)
 
     if not no_system_prompt:
         prompt = completion_to_prompt(prompt)
