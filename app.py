@@ -117,7 +117,9 @@ def modelsLlaMA():
 @app.route('/chat/completions', methods=['POST'])
 @app.route('/v1/chat/completions', methods=['POST'])
 def chat_completions():
-    assert request.headers.get('Content-Type') == 'application/json'
+    content_type = request.headers.get('Content-Type', '').split(';')[0].strip().lower()
+    if content_type != 'application/json':
+        return jsonify({"error": "Content-Type must be application/json"}), 415
     body = request.get_json()
     stream = False
     temperature = 1.0
@@ -174,7 +176,9 @@ def chat_completions():
 @app.route('/completions', methods=['POST'])
 @app.route('/v1/completions', methods=['POST'])
 def completion():
-    assert request.headers.get('Content-Type') == 'application/json'
+    content_type = request.headers.get('Content-Type', '').split(';')[0].strip().lower()
+    if content_type != 'application/json':
+        return jsonify({"error": "Content-Type must be application/json"}), 415
     stream = False
     temperature = 1.0
     body = request.get_json()
