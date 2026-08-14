@@ -387,10 +387,10 @@ class TrtLlmAPI(BaseModel):
 
     def remove_extra_eos_ids(self, outputs):
         outputs.reverse()
-        while outputs and outputs[0] == 2:
+        while outputs and outputs[0] == EOS_TOKEN:
             outputs.pop(0)
         outputs.reverse()
-        outputs.append(2)
+        outputs.append(EOS_TOKEN)
         return outputs
 
     def get_output(self, output_ids, input_lengths, max_output_len, tokenizer):
